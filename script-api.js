@@ -3,10 +3,10 @@
 // ============================================
 
 const STORAGE_KEYS = {
-    USERS: 'edcepta_users',
-    CURRENT_USER: 'edcepta_current_user',
-    AUTH_TOKEN: 'edcepta_auth_token',
-    ORDERS: 'edcepta_orders',
+    USERS: 'grootspay_users',
+    CURRENT_USER: 'grootspay_current_user',
+    AUTH_TOKEN: 'grootspay_auth_token',
+    ORDERS: 'grootspay_orders',
 };
 
 const LEGACY_STORAGE_KEYS = {
@@ -16,20 +16,20 @@ const LEGACY_STORAGE_KEYS = {
     AUTH_TOKEN: 'authToken',
 };
 
-const EDCEPTA_DEMO_USERS = [
+const GROOTSPAY_DEMO_USERS = [
     {
-        _id: 'user_admin_educepta',
-        name: 'EDCEPTA Admin',
-        email: 'admin@educepta.in',
+        _id: 'user_admin_grootspay',
+        name: 'Grootspay Admin',
+        email: 'admin@grootspay.com',
         password: 'password123',
         role: 'admin',
         enrolledCourses: [],
         wishlist: []
     },
     {
-        _id: 'user_student_educepta',
-        name: 'EDCEPTA Student',
-        email: 'student@educepta.in',
+        _id: 'user_student_grootspay',
+        name: 'Grootspay Student',
+        email: 'student@grootspay.com',
         password: 'password123',
         role: 'student',
         enrolledCourses: [],
@@ -37,9 +37,17 @@ const EDCEPTA_DEMO_USERS = [
     }
 ];
 
-function migrateLegacyEdceptaStorage() {
+const EDCEPTA_LEGACY_KEYS = {
+    USERS: 'edcepta_users',
+    CURRENT_USER: 'edcepta_current_user',
+    AUTH_TOKEN: 'edcepta_auth_token',
+    ORDERS: 'edcepta_orders',
+};
+
+function migrateLegacyGrootspayStorage() {
     if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
         const legacyUsers =
+            localStorage.getItem(EDCEPTA_LEGACY_KEYS.USERS) ||
             localStorage.getItem(LEGACY_STORAGE_KEYS.USERS) ||
             localStorage.getItem('users');
         if (legacyUsers) {
@@ -47,12 +55,18 @@ function migrateLegacyEdceptaStorage() {
         }
     }
 
-    if (!localStorage.getItem(STORAGE_KEYS.ORDERS) && localStorage.getItem(LEGACY_STORAGE_KEYS.ORDERS)) {
-        localStorage.setItem(STORAGE_KEYS.ORDERS, localStorage.getItem(LEGACY_STORAGE_KEYS.ORDERS));
+    if (!localStorage.getItem(STORAGE_KEYS.ORDERS)) {
+        const legacyOrders =
+            localStorage.getItem(EDCEPTA_LEGACY_KEYS.ORDERS) ||
+            localStorage.getItem(LEGACY_STORAGE_KEYS.ORDERS);
+        if (legacyOrders) {
+            localStorage.setItem(STORAGE_KEYS.ORDERS, legacyOrders);
+        }
     }
 
     if (!localStorage.getItem(STORAGE_KEYS.CURRENT_USER)) {
         const legacySession =
+            localStorage.getItem(EDCEPTA_LEGACY_KEYS.CURRENT_USER) ||
             localStorage.getItem(LEGACY_STORAGE_KEYS.CURRENT_USER) ||
             localStorage.getItem('gurukul_current_user');
         if (legacySession) {
@@ -62,6 +76,7 @@ function migrateLegacyEdceptaStorage() {
 
     if (!localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN)) {
         const legacyToken =
+            localStorage.getItem(EDCEPTA_LEGACY_KEYS.AUTH_TOKEN) ||
             localStorage.getItem(LEGACY_STORAGE_KEYS.AUTH_TOKEN) ||
             localStorage.getItem('gurukul_auth_token');
         if (legacyToken) {
@@ -70,12 +85,16 @@ function migrateLegacyEdceptaStorage() {
     }
 
     const emailMap = {
-        'admin@gurukul.com': 'admin@educepta.in',
-        'student@gurukul.com': 'student@educepta.in',
+        'admin@gurukul.com': 'admin@grootspay.com',
+        'student@gurukul.com': 'student@grootspay.com',
+        'admin@educepta.in': 'admin@grootspay.com',
+        'student@educepta.in': 'student@grootspay.com',
+        'admin@grootspay.in': 'admin@grootspay.com',
+        'student@grootspay.in': 'student@grootspay.com',
     };
     const nameMap = {
-        'admin@gurukul.com': 'EDCEPTA Admin',
-        'student@gurukul.com': 'EDCEPTA Student',
+        'admin@gurukul.com': 'Grootspay Admin',
+        'student@gurukul.com': 'Grootspay Student',
     };
 
     let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
@@ -106,15 +125,52 @@ function migrateLegacyEdceptaStorage() {
     }
 }
 
-function ensureEdceptaDemoUsers() {
+function rebrandLegacyName(name) {
+    if (!name || typeof name !== 'string') return name;
+    return name
+        .replace(/EDCEPTA EDUCATION/gi, 'Grootspay')
+        .replace(/EDCEPTA Plus/gi, 'Grootspay Plus')
+        .replace(/EDCEPTA/gi, 'Grootspay')
+        .replace(/Edcepta/g, 'Grootspay')
+        .replace(/educepta/gi, 'grootspay');
+}
+
+function migrateEdceptaBrandNames() {
+    let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+    let usersChanged = false;
+    users.forEach(function (u) {
+        const updated = rebrandLegacyName(u.name);
+        if (updated !== u.name) {
+            u.name = updated;
+            usersChanged = true;
+        }
+    });
+    if (usersChanged) {
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    }
+
+    const sessionRaw = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+    if (sessionRaw) {
+        try {
+            const sessionUser = JSON.parse(sessionRaw);
+            const updated = rebrandLegacyName(sessionUser.name);
+            if (updated !== sessionUser.name) {
+                sessionUser.name = updated;
+                localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(sessionUser));
+            }
+        } catch (e) { /* ignore */ }
+    }
+}
+
+function ensureGrootspayDemoUsers() {
     let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
     let changed = false;
 
     if (users.length === 0) {
-        users = EDCEPTA_DEMO_USERS.map(function (u) { return Object.assign({}, u); });
+        users = GROOTSPAY_DEMO_USERS.map(function (u) { return Object.assign({}, u); });
         changed = true;
     } else {
-        EDCEPTA_DEMO_USERS.forEach(function (demo) {
+        GROOTSPAY_DEMO_USERS.forEach(function (demo) {
             const existing = users.find(function (u) { return u.email === demo.email; });
             if (!existing) {
                 users.push(Object.assign({}, demo));
@@ -124,7 +180,11 @@ function ensureEdceptaDemoUsers() {
                     existing.password = demo.password;
                     changed = true;
                 }
-                if (existing.name === 'Admin User' || existing.name === 'Student User') {
+                if (
+                    existing.name === 'Admin User' ||
+                    existing.name === 'Student User' ||
+                    /edcepta/i.test(existing.name || '')
+                ) {
                     existing.name = demo.name;
                     changed = true;
                 }
@@ -135,14 +195,28 @@ function ensureEdceptaDemoUsers() {
     if (changed) {
         localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
     }
+
+    const sessionRaw = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+    if (sessionRaw) {
+        try {
+            const sessionUser = JSON.parse(sessionRaw);
+            const match = users.find(function (u) {
+                return u.email === sessionUser.email || u._id === sessionUser._id;
+            });
+            if (match && match.name !== sessionUser.name) {
+                localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(match));
+            }
+        } catch (e) { /* ignore */ }
+    }
 }
 
 // Initialize Mock Data if empty
 function initializeMockData() {
-    console.log('Initializing EDCEPTA Education (offline mode)...');
-    migrateLegacyEdceptaStorage();
-    ensureEdceptaDemoUsers();
-    console.log('✓ Demo logins: student@educepta.in / admin@educepta.in (password: password123)');
+    console.log('Initializing Grootspay (offline mode)...');
+    migrateLegacyGrootspayStorage();
+    ensureGrootspayDemoUsers();
+    migrateEdceptaBrandNames();
+    console.log('✓ Demo logins: student@grootspay.com / admin@grootspay.com (password: password123)');
 }
 
 // --------------------------------------------

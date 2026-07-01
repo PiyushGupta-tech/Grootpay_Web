@@ -1,5 +1,5 @@
 /**
- * EDCEPTA site footer: explore links (dark) + About / Quick Links / Contact (light)
+ * Grootspay site footer: explore links (dark) + About / Quick Links / Contact (light)
  */
 (function () {
     const footerYear = new Date().getFullYear();
@@ -103,7 +103,7 @@
         '<div class="container">' +
         '<div class="footer-content">' +
         '<div class="footer-section animate-on-scroll" style="--i: 0">' +
-        '<h3>About EDCEPTA EDUCATION</h3>' +
+        '<h3>About Grootspay</h3>' +
         '<p>We provide high-quality online education to help you advance your career in technology and innovation.</p>' +
         '</div>' +
         '<div class="footer-section animate-on-scroll" style="--i: 1">' +
@@ -121,15 +121,15 @@
         '</ul></div>' +
         '<div class="footer-section animate-on-scroll" style="--i: 2">' +
         '<h3>Contact</h3>' +
-        '<p><strong>EDCEPTA EDUCATION PRIVATE LIMITED</strong></p>' +
-        '<p>Support: <a href="mailto:educepta@gmail.com" class="footer-contact-email">educepta@gmail.com</a></p>' +
-        '<p>UNIT T-3, B-812, NX ONE, TECHZONE IV, Greater Noida West, Noida, Gautambuddha Nagar, Uttar Pradesh - 201301</p>' +
-        '<p>Phone: +91 8287693368</p>' +
+        '<p><strong>GROOTS TECHNOLOGY PRIVATE LIMITED</strong></p>' +
+        '<p>Support: <a href="mailto:info@grootspay.com" class="footer-contact-email">info@grootspay.com</a></p>' +
+        '<p>Plot No: 50, Vaishno Vihar, Madrampura, Sanganer, Jaipur - 302029</p>' +
+        '<p>Phone: <a href="tel:+919784777188" class="footer-contact-email">+91 9784777188</a></p>' +
         '</div></div>' +
         '<div class="footer-bottom animate-on-scroll">' +
         '<p>&copy; ' +
         footerYear +
-        ' EDCEPTA EDUCATION PRIVATE LIMITED. All Rights Reserved.</p>' +
+        ' <strong>GROOTS TECHNOLOGY PRIVATE LIMITED</strong>. All Rights Reserved.</p>' +
         '</div></div></div>';
 
     const mount = document.querySelector('footer.site-footer, footer#contact');

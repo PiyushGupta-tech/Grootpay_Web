@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -5,33 +7,33 @@
 }
 
 :root {
-    /* Orange / blue / green light theme */
-    --primary: #F97316;
-    --secondary: #1E40AF;
-    --accent: #22C55E;
-    --cta: #22C55E;
-    --cta-dark: #16A34A;
-    --background: #FFF7ED;
+    /* GROOTS Pay — cyan & navy fintech theme */
+    --primary: #00B4D8;
+    --secondary: #0A2540;
+    --accent: #00E5FF;
+    --cta: #00B4D8;
+    --cta-dark: #0088A8;
+    --background: #F4FAFD;
     --card: #FFFFFF;
-    --text: #1E293B;
+    --text: #0A2540;
     --surface: #FFFFFF;
-    --surface-elevated: #FFEDD5;
+    --surface-elevated: #E3F4FA;
 
     /* Legacy aliases (used across HTML) */
     --primary-mint: var(--primary);
-    --primary-mint-dark: #EA580C;
+    --primary-mint-dark: #0096B8;
     --accent-mint: var(--secondary);
     --bg-mint-light: var(--surface-elevated);
     --text-main: var(--text);
     --white: #FFFFFF;
 
     --primary-color: var(--primary);
-    --primary-light: var(--secondary);
-    --primary-dark: #EA580C;
+    --primary-light: #5DD4F0;
+    --primary-dark: #0096B8;
     --secondary-color: var(--secondary);
-    --success-color: var(--accent);
+    --success-color: #10B981;
     --danger-color: #EF4444;
-    --warning-color: var(--primary);
+    --warning-color: #F59E0B;
 
     --bg-darkest: var(--background);
     --bg-dark: var(--surface-elevated);
@@ -40,12 +42,15 @@
     --bg-lighter: var(--background);
 
     --text-primary: var(--text);
-    --text-secondary: #475569;
-    --text-tertiary: #64748B;
-    --text-light: #94A3B8;
+    --text-secondary: #3D5A73;
+    --text-tertiary: #5C7A94;
+    --text-light: #8BA4B8;
 
-    --border-color: rgba(30, 41, 59, 0.12);
-    --border-light: rgba(30, 41, 59, 0.06);
+    --border-color: rgba(10, 37, 64, 0.12);
+    --border-light: rgba(10, 37, 64, 0.06);
+
+    --primary-rgb: 0, 180, 216;
+    --secondary-rgb: 10, 37, 64;
 
     /* Checkout / legacy page aliases */
     --light-bg: var(--background);
@@ -53,7 +58,7 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: var(--text-secondary);
     background-color: var(--background);
@@ -65,14 +70,16 @@ body {
     padding: 0 20px;
 }
 
-/* Navigation Bar — solid white, professional */
+/* Navigation Bar — glass navy accent */
 .navbar {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     position: sticky;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid #e8ecf1;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 30px rgba(15, 23, 42, 0.06);
+    border-bottom: 1px solid rgba(var(--primary-rgb), 0.18);
+    box-shadow: 0 1px 3px rgba(var(--secondary-rgb), 0.04), 0 8px 30px rgba(var(--secondary-rgb), 0.06);
 }
 
 .navbar::after {
@@ -85,9 +92,9 @@ body {
     background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(249, 115, 22, 0.35) 15%,
-        rgba(30, 64, 175, 0.5) 50%,
-        rgba(34, 197, 94, 0.35) 85%,
+        rgba(var(--primary-rgb), 0.35) 20%,
+        rgba(var(--secondary-rgb), 0.55) 50%,
+        rgba(var(--primary-rgb), 0.35) 80%,
         transparent 100%
     );
     pointer-events: none;
@@ -149,8 +156,8 @@ body {
 
 .search-container:focus-within {
     background: #ffffff;
-    border-color: #94a3b8;
-    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.08);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15);
 }
 
 .search-container input {
@@ -180,7 +187,7 @@ body {
 }
 
 .search-container button:hover {
-    background: #1e3a8a;
+    background: var(--secondary);
     transform: scale(1.04);
 }
 
@@ -191,9 +198,9 @@ body {
     gap: 0.15rem;
     flex-shrink: 0;
     padding: 0.25rem;
-    background: #f8fafc;
+    background: rgba(var(--primary-rgb), 0.06);
     border-radius: 12px;
-    border: 1px solid #eef2f6;
+    border: 1px solid rgba(var(--primary-rgb), 0.12);
 }
 
 .nav-links li {
@@ -224,14 +231,14 @@ body {
     color: var(--secondary);
     background: #ffffff;
     font-weight: 700;
-    box-shadow: 0 1px 6px rgba(30, 64, 175, 0.12);
+    box-shadow: 0 1px 6px rgba(var(--primary-rgb), 0.18);
 }
 
 /* Cart & Login — same labels */
 .nav-links a.nav-cart {
-    color: var(--primary) !important;
-    background: #fff7ed !important;
-    border: 1px solid #fed7aa;
+    color: var(--secondary) !important;
+    background: rgba(var(--primary-rgb), 0.1) !important;
+    border: 1px solid rgba(var(--primary-rgb), 0.35);
     font-weight: 700 !important;
     margin-left: 0.25rem;
     padding: 0.5rem 0.95rem !important;
@@ -242,25 +249,25 @@ body {
     color: var(--white) !important;
     background: var(--primary) !important;
     border-color: var(--primary);
-    box-shadow: 0 2px 10px rgba(249, 115, 22, 0.25);
+    box-shadow: 0 2px 10px rgba(var(--primary-rgb), 0.35);
 }
 
 .nav-links #authLink a,
 .nav-links a.nav-auth-link {
     color: var(--white) !important;
-    background: var(--secondary) !important;
+    background: linear-gradient(135deg, var(--secondary) 0%, #143052 100%) !important;
     border: 1px solid transparent;
     font-weight: 700 !important;
     padding: 0.5rem 1.2rem !important;
     margin-left: 0.25rem;
-    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.2);
+    box-shadow: 0 2px 8px rgba(var(--secondary-rgb), 0.25);
 }
 
 .nav-links #authLink a:hover,
 .nav-links a.nav-auth-link:hover {
     color: var(--white) !important;
-    background: #1e3a8a !important;
-    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.28);
+    background: linear-gradient(135deg, #143052 0%, var(--secondary) 100%) !important;
+    box-shadow: 0 4px 12px rgba(var(--secondary-rgb), 0.35);
 }
 
 .hamburger {
@@ -288,16 +295,14 @@ body {
 /* Hero Section */
 .hero {
     background: linear-gradient(
-        120deg,
-        #FF6B6B 0%,
-        #EF4444 12%,
-        #DC2626 28%,
-        #B91C1C 42%,
-        #7C3AED 58%,
-        var(--secondary) 78%,
-        #172554 100%
+        135deg,
+        #051525 0%,
+        #0A2540 28%,
+        #0D3B5C 52%,
+        #0077A8 78%,
+        #00B4D8 100%
     );
-    background-size: 220% 220%;
+    background-size: 200% 200%;
     animation: heroGradientFlow 18s ease-in-out infinite;
     color: var(--white);
     padding: 100px 20px;
@@ -324,8 +329,8 @@ body {
     inset: 0;
     z-index: 0;
     background:
-        radial-gradient(ellipse 90% 55% at 12% 18%, rgba(255, 255, 255, 0.38) 0%, transparent 52%),
-        radial-gradient(ellipse 60% 40% at 28% 75%, rgba(255, 200, 200, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 90% 55% at 12% 18%, rgba(0, 229, 255, 0.15) 0%, transparent 52%),
+        radial-gradient(ellipse 60% 40% at 28% 75%, rgba(0, 180, 216, 0.12) 0%, transparent 50%),
         radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
     pointer-events: none;
@@ -493,7 +498,7 @@ body {
 
 .hero .hero-content .hero-cta.btn-primary:hover {
     transform: translateY(-4px) scale(1.04);
-    box-shadow: 0 14px 34px rgba(34, 197, 94, 0.48);
+    box-shadow: 0 14px 34px rgba(var(--primary-rgb), 0.48);
     filter: brightness(1.06);
 }
 
@@ -535,7 +540,27 @@ body {
 /* Homepage: Vision spotlight */
 .vision-section {
     padding: 2.5rem 0 1.5rem;
-    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    position: relative;
+    background: linear-gradient(180deg, var(--background) 0%, #ffffff 100%);
+    overflow: hidden;
+}
+
+.vision-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 180, 216, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 216, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%);
+}
+
+.vision-section > .container {
+    position: relative;
+    z-index: 1;
 }
 
 .vision-card {
@@ -546,19 +571,35 @@ body {
     align-items: center;
     border-radius: 18px;
     padding: 1.15rem;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.94) 100%);
-    box-shadow: 0 24px 58px rgba(15, 23, 42, 0.2);
+    background: linear-gradient(135deg, #051525 0%, #0A2540 50%, #0D3B5C 100%);
+    box-shadow: 0 24px 58px rgba(10, 37, 64, 0.25);
     overflow: hidden;
+    border: 1px solid rgba(var(--primary-rgb), 0.2);
 }
 
 .vision-card::before {
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 0;
     background:
-        radial-gradient(circle at 10% 15%, rgba(249, 115, 22, 0.22) 0%, transparent 34%),
+        radial-gradient(circle at 10% 15%, rgba(0, 180, 216, 0.22) 0%, transparent 34%),
         radial-gradient(circle at 80% 95%, rgba(59, 130, 246, 0.18) 0%, transparent 36%);
     pointer-events: none;
+}
+
+.vision-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 229, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.09) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 95% 90% at 65% 50%, black 25%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 95% 90% at 65% 50%, black 25%, transparent 72%);
 }
 
 .vision-media-wrap,
@@ -593,7 +634,7 @@ body {
     letter-spacing: 0.08em;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #fbbf24;
+    color: var(--accent);
     margin-bottom: 0.85rem;
 }
 
@@ -629,9 +670,9 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    color: #f97316;
+    color: #00B4D8;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(249, 115, 22, 0.3);
+    border: 1px solid rgba(0, 180, 216, 0.3);
     text-decoration: none;
     font-weight: 700;
     border-radius: 999px;
@@ -640,7 +681,7 @@ body {
 }
 
 .vision-link:hover {
-    background: rgba(249, 115, 22, 0.18);
+    background: rgba(0, 180, 216, 0.18);
     transform: translateY(-1px);
 }
 
@@ -738,7 +779,7 @@ body {
     font-weight: 800;
 }
 
-/* Homepage: Learning hub dashboard (EDCEPTA Plus) */
+/* Homepage: Learning hub dashboard (Grootspay Plus) */
 .learning-hub-section {
     margin-top: 2.25rem;
 }
@@ -795,8 +836,8 @@ body {
     margin-bottom: 0.65rem;
     padding: 0.3rem 0.65rem;
     border-radius: 999px;
-    background: rgba(249, 115, 22, 0.2);
-    border: 1px solid rgba(249, 115, 22, 0.45);
+    background: rgba(0, 180, 216, 0.2);
+    border: 1px solid rgba(0, 180, 216, 0.45);
     color: #fdba74;
     font-size: 0.72rem;
     font-weight: 700;
@@ -828,15 +869,15 @@ body {
     font-weight: 700;
     font-size: 0.86rem;
     color: #ffffff;
-    background: linear-gradient(135deg, var(--primary) 0%, #ea580c 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, #0096B8 100%);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 22px rgba(249, 115, 22, 0.35);
+    box-shadow: 0 8px 22px rgba(0, 180, 216, 0.35);
     transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .learning-hub-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.45);
+    box-shadow: 0 12px 28px rgba(0, 180, 216, 0.45);
     filter: brightness(1.05);
 }
 
@@ -1084,8 +1125,8 @@ body {
 
 .learn-hover-stat:hover {
     transform: translateY(-4px);
-    border-color: rgba(249, 115, 22, 0.45);
-    box-shadow: 0 14px 28px rgba(249, 115, 22, 0.2);
+    border-color: rgba(0, 180, 216, 0.45);
+    box-shadow: 0 14px 28px rgba(0, 180, 216, 0.2);
 }
 
 @media (max-width: 992px) {
@@ -1144,17 +1185,17 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--cta);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
     color: var(--white);
 }
 
 .btn-primary:hover {
-    background-color: var(--cta-dark);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary) 100%);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+    box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.45);
 }
 
-/* Homepage: EDCEPTA Advantage */
+/* Homepage: Grootspay Advantage */
 .advantage-section {
     padding: 4rem 0;
     background: var(--white);
@@ -1192,15 +1233,15 @@ body {
 }
 
 .advantage-visual--orange {
-    background: #fed7aa;
+    background: #B8E8F5;
 }
 
 .advantage-visual--blue {
-    background: #bfdbfe;
+    background: #A8C8E8;
 }
 
 .advantage-visual--green {
-    background: #bbf7d0;
+    background: #8ED4E8;
 }
 
 .advantage-visual img {
@@ -1240,13 +1281,13 @@ body {
     grid-template-columns: 1fr minmax(260px, 44%);
     gap: 2.5rem;
     align-items: center;
-    background: linear-gradient(145deg, #1c1f26 0%, #1e293b 35%, #172554 100%);
+    background: linear-gradient(145deg, #051525 0%, #0A2540 40%, #0D3B5C 100%);
     border-radius: 16px;
     padding: 3rem 3rem 3rem 3.25rem;
     color: var(--white);
     overflow: hidden;
-    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 24px 64px rgba(10, 37, 64, 0.3);
+    border: 1px solid rgba(var(--primary-rgb), 0.25);
     position: relative;
 }
 
@@ -1257,7 +1298,7 @@ body {
     left: -10%;
     width: 50%;
     height: 80%;
-    background: radial-gradient(ellipse, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(0, 180, 216, 0.1) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -1267,12 +1308,12 @@ body {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #FDBA74;
+    color: var(--accent);
     margin-bottom: 0.85rem;
     padding: 0.35rem 0.75rem;
-    background: rgba(249, 115, 22, 0.15);
+    background: rgba(var(--primary-rgb), 0.15);
     border-radius: 4px;
-    border: 1px solid rgba(249, 115, 22, 0.3);
+    border: 1px solid rgba(var(--primary-rgb), 0.35);
 }
 
 .membership-plan-price-tag--home {
@@ -1311,7 +1352,7 @@ body {
     background: #e2e8f0;
 }
 
-.membership-home-visual .subscribe-visual-main img {
+.membership-home-visual .subscribe-visual-main img:not(.membership-brand-logo) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1349,7 +1390,7 @@ body {
 }
 
 .subscribe-lead strong {
-    color: #FDBA74;
+    color: var(--accent);
     font-weight: 700;
 }
 
@@ -1383,7 +1424,7 @@ body {
 }
 
 .subscribe-icon--primary {
-    background: linear-gradient(135deg, var(--primary), #EA580C);
+    background: linear-gradient(135deg, var(--primary), #0096B8);
     color: var(--white);
 }
 
@@ -1438,7 +1479,7 @@ body {
 }
 
 .subscribe-learn-more:hover {
-    color: #FDBA74;
+    color: var(--accent);
 }
 
 .subscribe-visual {
@@ -1527,7 +1568,7 @@ body {
     border-radius: 16px;
     padding: 2.5rem 2rem 2.5rem 2.5rem;
     color: var(--white);
-    border: 1px solid rgba(249, 115, 22, 0.15);
+    border: 1px solid rgba(0, 180, 216, 0.15);
     box-shadow: 0 12px 40px rgba(30, 41, 59, 0.2);
 }
 
@@ -1587,7 +1628,7 @@ body {
 
 .cert-card:hover {
     background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(249, 115, 22, 0.45);
+    border-color: rgba(0, 180, 216, 0.45);
     transform: translateY(-4px);
 }
 
@@ -1715,7 +1756,7 @@ body {
 .cert-badge--pmp {
     width: 50px;
     height: 50px;
-    background: linear-gradient(145deg, var(--primary), #EA580C);
+    background: linear-gradient(145deg, var(--primary), #0096B8);
     top: 25%;
     left: 35%;
     z-index: 3;
@@ -1780,20 +1821,44 @@ body {
 
 /* Homepage: Career Accelerators */
 .career-section {
-    padding: 4rem 0;
-    background: var(--white);
+    padding: 4.5rem 0;
+    background: linear-gradient(
+        145deg,
+        #2E1065 0%,
+        #4C1D95 28%,
+        #5B21B6 52%,
+        #6D28D9 78%,
+        #7C3AED 100%
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.career-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 55% 45% at 15% 20%, rgba(167, 139, 250, 0.25) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 40% at 85% 80%, rgba(124, 58, 237, 0.2) 0%, transparent 50%);
+}
+
+.career-section > .container {
+    position: relative;
+    z-index: 1;
 }
 
 .career-heading {
     font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-    color: var(--text-main);
+    color: #ffffff;
     font-weight: 700;
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
 }
 
 .career-subtitle {
-    color: var(--text-tertiary);
+    color: rgba(233, 213, 255, 0.88);
     font-size: 1.05rem;
     margin-bottom: 2.5rem;
     max-width: 640px;
@@ -1821,8 +1886,8 @@ body {
 
 .career-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(30, 64, 175, 0.12);
-    border-color: rgba(249, 115, 22, 0.35);
+    box-shadow: 0 16px 40px rgba(46, 16, 101, 0.35);
+    border-color: rgba(167, 139, 250, 0.45);
 }
 
 .career-card-visual {
@@ -2296,7 +2361,7 @@ body {
 .category-card:hover {
     border-color: var(--primary-mint);
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+    box-shadow: 0 8px 20px rgba(0, 180, 216, 0.25);
     background-color: var(--bg-mint-light);
 }
 
@@ -2312,12 +2377,11 @@ body {
     overflow: hidden;
     background: linear-gradient(
         145deg,
-        #0f1f4d 0%,
-        #1e3a8a 22%,
-        #1d4ed8 48%,
-        #2563eb 68%,
-        #1e40af 88%,
-        #172554 100%
+        #051525 0%,
+        #0A2540 25%,
+        #0D3B5C 50%,
+        #0077A8 75%,
+        #00B4D8 100%
     );
 }
 
@@ -2327,8 +2391,8 @@ body {
     inset: 0;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 70% 55% at 12% 8%, rgba(191, 219, 254, 0.42) 0%, transparent 58%),
-        radial-gradient(ellipse 55% 45% at 88% 92%, rgba(96, 165, 250, 0.28) 0%, transparent 52%);
+        radial-gradient(ellipse 70% 55% at 12% 8%, rgba(0, 229, 255, 0.2) 0%, transparent 58%),
+        radial-gradient(ellipse 55% 45% at 88% 92%, rgba(0, 180, 216, 0.18) 0%, transparent 52%);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
 }
@@ -2367,20 +2431,20 @@ body {
 
 .courses-section .filter-btn {
     color: #f8fafc;
-    background: rgba(255, 255, 255, 0.16);
-    border: 2px solid rgba(191, 219, 254, 0.95);
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(0, 229, 255, 0.45);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 4px 16px rgba(2, 6, 23, 0.28);
-    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+    text-shadow: 0 1px 2px rgba(10, 37, 64, 0.35);
 }
 
 .courses-section .filter-btn:hover,
 .courses-section .filter-btn.active {
-    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
     color: #ffffff;
-    border-color: #fdba74;
-    box-shadow: 0 6px 22px rgba(249, 115, 22, 0.45);
+    border-color: var(--accent);
+    box-shadow: 0 6px 22px rgba(var(--primary-rgb), 0.45);
 }
 
 .courses-section .course-card {
@@ -2391,26 +2455,26 @@ body {
 
 .courses-section .course-card:hover {
     background-color: #ffffff;
-    border-color: #fdba74;
-    box-shadow: 0 18px 44px rgba(2, 6, 23, 0.42);
+    border-color: var(--primary);
+    box-shadow: 0 18px 44px rgba(var(--primary-rgb), 0.2);
 }
 
 .courses-section .course-card h3 {
-    color: #0f172a;
+    color: var(--secondary);
 }
 
 .courses-section .course-info {
-    color: #475569;
+    color: var(--text-secondary);
 }
 
 .courses-section .course-badge {
-    background-color: #fff7ed;
-    color: #c2410c;
-    border-color: #fdba74;
+    background-color: var(--surface-elevated);
+    color: var(--secondary);
+    border-color: rgba(var(--primary-rgb), 0.35);
 }
 
 .courses-section .course-price {
-    color: #ea580c;
+    color: #0096B8;
 }
 
 .courses-section .course-footer {
@@ -2423,13 +2487,13 @@ body {
 }
 
 .courses-section .course-btn-cart {
-    color: #ea580c;
-    border-color: #f97316;
+    color: #0096B8;
+    border-color: #00B4D8;
     background-color: #ffffff;
 }
 
 .courses-section .course-btn-cart:hover {
-    background-color: #fff7ed;
+    background-color: #F4FAFD;
     color: #c2410c;
 }
 
@@ -2481,7 +2545,7 @@ body {
 
 .course-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 12px 24px rgba(249, 115, 22, 0.2);
+    box-shadow: 0 12px 24px rgba(0, 180, 216, 0.2);
     border-color: var(--accent-mint);
     background-color: var(--bg-mint-light);
 }
@@ -2673,7 +2737,7 @@ body {
 }
 
 .stat:hover {
-    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.25);
+    box-shadow: 0 12px 28px rgba(0, 180, 216, 0.25);
     border-color: var(--accent-mint);
 }
 
@@ -2785,7 +2849,7 @@ body {
 
 /* Footer explore mega-menu (dark) */
 .footer-explore {
-    background: linear-gradient(180deg, #1E293B 0%, #172554 100%);
+    background: linear-gradient(180deg, #051525 0%, #0A2540 55%, #0D3B5C 100%);
     color: var(--white);
     padding: 3rem 0 3.5rem;
     border-top: 3px solid var(--primary);
@@ -2864,11 +2928,11 @@ body {
     border-top: none;
     background: linear-gradient(
         145deg,
-        #e8eef9 0%,
+        #E3F4FA 0%,
         #ffffff 22%,
-        #f8fafc 48%,
-        #eef2ff 72%,
-        #e2e8f0 100%
+        #F4FAFD 48%,
+        #E8F6FC 72%,
+        #D6EEF8 100%
     );
 }
 
@@ -2918,13 +2982,13 @@ body {
 
 .site-footer .footer-main .footer-section a,
 .site-footer .footer-main .footer-contact-email {
-    color: #1e40af;
+    color: var(--primary-dark);
     font-weight: 500;
 }
 
 .site-footer .footer-main .footer-section a:hover,
 .site-footer .footer-main .footer-contact-email:hover {
-    color: #ea580c;
+    color: var(--secondary);
 }
 
 .site-footer .footer-main .footer-legal-name {
@@ -3404,7 +3468,7 @@ body {
     left: -10%;
     width: 50%;
     height: 80%;
-    background: radial-gradient(ellipse, rgba(249, 115, 22, 0.12) 0%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(0, 180, 216, 0.12) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -3438,9 +3502,9 @@ body {
     color: #FDBA74;
     margin-bottom: 1rem;
     padding: 0.35rem 0.75rem;
-    background: rgba(249, 115, 22, 0.15);
+    background: rgba(0, 180, 216, 0.15);
     border-radius: 4px;
-    border: 1px solid rgba(249, 115, 22, 0.3);
+    border: 1px solid rgba(0, 180, 216, 0.3);
 }
 
 .membership-plan-banner h1 {
@@ -3631,6 +3695,29 @@ body {
     object-fit: cover;
     position: relative;
     z-index: 0;
+}
+
+.membership-plan-visual--logo .membership-plan-visual-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.75rem;
+    background: #ffffff;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(0, 180, 216, 0.35);
+    box-shadow: 0 0 0 8px rgba(0, 180, 216, 0.1), 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.membership-plan-visual--logo .membership-brand-logo {
+    width: 100%;
+    max-width: 148px;
+    height: auto;
+    max-height: 52px;
+    object-fit: contain;
+    object-position: center;
+    z-index: 2;
+    filter: drop-shadow(0 2px 8px rgba(10, 37, 64, 0.1));
 }
 
 .membership-plan-visual-accent {
@@ -4004,7 +4091,7 @@ body {
     padding: 1.25rem 1.5rem;
     border-radius: 12px;
     background: var(--bg-mint-light);
-    border: 1px solid rgba(249, 115, 22, 0.25);
+    border: 1px solid rgba(0, 180, 216, 0.25);
 }
 
 .contact-page .contact-wrap {

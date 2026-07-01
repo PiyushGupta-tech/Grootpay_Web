@@ -1,5 +1,5 @@
 /**
- * Local dev server with Vercel-style rewrites for EDCEPTA EDUCATION
+ * Local dev server with Vercel-style rewrites for Grootspay
  * Run: node server.js  or  npx node server.js
  */
 const http = require('http');
@@ -75,7 +75,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log('');
-  console.log('  EDCEPTA EDUCATION running at http://localhost:' + PORT);
+  console.log('  Grootspay running at http://localhost:' + PORT);
   console.log('  Press Ctrl+C to stop.');
   console.log('');
 });

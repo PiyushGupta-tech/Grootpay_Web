@@ -1,7 +1,7 @@
 // Authentication Helper Functions
 function getCurrentUser() {
     const raw =
-        localStorage.getItem('edcepta_current_user') ||
+        localStorage.getItem('grootspay_current_user') ||
         localStorage.getItem('currentUser');
     return raw ? JSON.parse(raw) : null;
 }

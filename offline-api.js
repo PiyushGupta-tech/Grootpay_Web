@@ -1,14 +1,14 @@
 // ============================================
 // MOCK DATA HANDLING (Replaces Backend API)
-// EDCEPTA EDUCATION — offline / demo mode
+// Grootspay — offline / demo mode
 // ============================================
 
 const STORAGE_KEYS = {
-    USERS: 'edcepta_users',
-    CURRENT_USER: 'edcepta_current_user',
-    AUTH_TOKEN: 'edcepta_auth_token',
-    ORDERS: 'edcepta_orders',
-    COURSES: 'edcepta_courses'
+    USERS: 'grootspay_users',
+    CURRENT_USER: 'grootspay_current_user',
+    AUTH_TOKEN: 'grootspay_auth_token',
+    ORDERS: 'grootspay_orders',
+    COURSES: 'grootspay_courses'
 };
 
 const LEGACY_STORAGE_KEYS = {
@@ -18,20 +18,20 @@ const LEGACY_STORAGE_KEYS = {
     AUTH_TOKEN: 'authToken',
 };
 
-const EDCEPTA_DEMO_USERS = [
+const GROOTSPAY_DEMO_USERS = [
     {
-        _id: 'user_admin_educepta',
-        name: 'EDCEPTA Admin',
-        email: 'admin@educepta.in',
+        _id: 'user_admin_grootspay',
+        name: 'Grootspay Admin',
+        email: 'admin@grootspay.com',
         password: 'password123',
         role: 'admin',
         enrolledCourses: [],
         wishlist: []
     },
     {
-        _id: 'user_student_educepta',
-        name: 'EDCEPTA Student',
-        email: 'student@educepta.in',
+        _id: 'user_student_grootspay',
+        name: 'Grootspay Student',
+        email: 'student@grootspay.com',
         password: 'password123',
         role: 'student',
         enrolledCourses: [],
@@ -39,9 +39,10 @@ const EDCEPTA_DEMO_USERS = [
     }
 ];
 
-function migrateLegacyEdceptaStorage() {
+function migrateLegacyGrootspayStorage() {
     if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
         const legacyUsers =
+            localStorage.getItem('edcepta_users') ||
             localStorage.getItem(LEGACY_STORAGE_KEYS.USERS) ||
             localStorage.getItem('users');
         if (legacyUsers) {
@@ -50,6 +51,7 @@ function migrateLegacyEdceptaStorage() {
     }
     if (!localStorage.getItem(STORAGE_KEYS.CURRENT_USER)) {
         const legacySession =
+            localStorage.getItem('edcepta_current_user') ||
             localStorage.getItem(LEGACY_STORAGE_KEYS.CURRENT_USER) ||
             localStorage.getItem('gurukul_current_user');
         if (legacySession) {
@@ -58,6 +60,7 @@ function migrateLegacyEdceptaStorage() {
     }
     if (!localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN)) {
         const legacyToken =
+            localStorage.getItem('edcepta_auth_token') ||
             localStorage.getItem(LEGACY_STORAGE_KEYS.AUTH_TOKEN) ||
             localStorage.getItem('gurukul_auth_token');
         if (legacyToken) {
@@ -67,9 +70,9 @@ function migrateLegacyEdceptaStorage() {
 }
 
 function initializeMockData() {
-    migrateLegacyEdceptaStorage();
+    migrateLegacyGrootspayStorage();
     if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
-        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(EDCEPTA_DEMO_USERS));
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(GROOTSPAY_DEMO_USERS));
     }
 }
 
@@ -111,7 +114,7 @@ async function registerUser(name, email, password, role = 'student') {
     users.push(newUser);
     localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
     localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(newUser));
-    localStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, 'edcepta-mock-token-' + Date.now());
+    localStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, 'grootspay-mock-token-' + Date.now());
     return { success: true, data: { user: newUser, token: 'mock-token' } };
 }
 
@@ -123,7 +126,7 @@ async function loginUser(email, password) {
         return { success: false, error: 'Invalid credentials' };
     }
     localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
-    localStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, 'edcepta-mock-token-' + Date.now());
+    localStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, 'grootspay-mock-token-' + Date.now());
     return { success: true, data: { user, token: 'mock-token' } };
 }
 

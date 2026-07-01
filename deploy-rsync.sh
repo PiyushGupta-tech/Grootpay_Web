@@ -5,7 +5,7 @@
 set -euo pipefail
 HOST="${1:?Usage: $0 user@host}"
 SSH_PORT="${SSH_PORT:-21761}"
-REMOTE_DIR="/www/wwwroot/Edcepta"
+REMOTE_DIR="/www/wwwroot/Grootspay"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 RSYNC_SSH="ssh -p ${SSH_PORT}"
 if [[ -n "${SSHPASS:-}" ]]; then
